@@ -82,10 +82,10 @@ figure:hover img{filter:brightness(1.08) saturate(1.15)}
 <section id="tur" aria-label="Tur lab robotika 3D">
 <div class="tur-view"><canvas id="tur-c"></canvas>
 <div class="tur-cards">
-<div class="tur-card on"><small data-en="STEP 1 · CODING">LANGKAH 1 · CODING</small><h2 data-en="It starts with coding.">Awalnya dari <em>coding.</em></h2><p data-en="We learn to program Arduino, ESP32, and Raspberry Pi.">Belajar bikin program buat Arduino, ESP32, sama Raspberry Pi.</p></div>
+<div class="tur-card on"><small data-en="STEP 1 · CODING">LANGKAH 1 · CODING</small><h2 data-en="It starts with coding.">Awalnya dari <em>coding.</em></h2><p data-en="Coding Arduino in C++, ESP32 with ESP-IDF, and exploring Linux on Raspberry Pi OS.">Ngoding Arduino pakai C++, ESP32 pakai ESP-IDF, sama ngulik Linux di Raspberry Pi OS.</p></div>
 <div class="tur-card"><small data-en="STEP 2 · BUILDING">LANGKAH 2 · MERAKIT</small><h2 data-en="Then we build it.">Terus <em>dirakit.</em></h2><p data-en="From fitting components and soldering to designing PCBs.">Mulai dari pasang komponen, nyolder, sampai desain PCB.</p></div>
 <div class="tur-card"><small data-en="STEP 3 · TESTING">LANGKAH 3 · UJI COBA</small><h2 data-en="We test the robot arm.">Robot arm-nya <em>dicoba.</em></h2><p data-en="Its six servos are controlled from a web page through an ESP32.">Enam servonya digerakkan lewat web, pakai ESP32.</p></div>
-<div class="tur-card"><small data-en="STEP 4 · COMPETITION">LANGKAH 4 · LOMBA</small><h2 data-en="Then we compete with it.">Lalu dibawa <em>lomba.</em></h2><p data-en="This robot arm won third place at a competition at UIN Banten in 2026.">Robot arm ini dapat Juara 3 di lomba di UIN Banten, 2026.</p></div>
+<div class="tur-card"><small data-en="STEP 4 · COMPETITION">LANGKAH 4 · LOMBA</small><h2 data-en="Then we compete with it.">Lalu dibawa <em>lomba.</em></h2><p data-en="What we tinker with together, we take to competitions.">Hasil ngoprek bareng, kita bawa buat adu di lomba.</p></div>
 </div>
 <div class="tur-nav"><span><i></i>Coding</span><span><i></i>Merakit</span><span><i></i>Uji coba</span><span><i></i>Lomba</span></div>
 <a class="tur-skip" href="#tentang" data-en="Skip ↓">Lewati ↓</a>
@@ -474,5 +474,25 @@ el.animate(li?[{rotate:"y 90deg"},{rotate:"y 0deg"}]:[{rotate:"x 55deg",scale:".
 document.querySelectorAll("main section:not(#tur) h2,.box,.person,section dl,.toc li").forEach(el=>io.observe(el));
 })();
 </script>
+<style>.hero h1 .wv{display:inline-block;white-space:nowrap}.hero h1 .wv i{display:inline-block;font-style:normal}</style>
+<script>
+(()=>{
+const h=document.querySelector(".hero h1");
+if(!h||matchMedia("(prefers-reduced-motion: reduce)").matches||!h.animate)return;
+function ombak(){
+if(!h.querySelector(".wv")){const words=h.textContent.trim().split(/\s+/);h.setAttribute("aria-label",words.join(" "));h.textContent="";
+words.forEach((w,n)=>{if(n)h.append(" ");const s=document.createElement("span");s.className="wv";s.setAttribute("aria-hidden","true");
+for(const ch of w){const i=document.createElement("i");i.textContent=ch;s.append(i)}h.append(s)})}
+h.querySelectorAll("i").forEach((e,n)=>e.animate([{translate:"0 0"},{translate:"0 -10px",color:"#1f6fd1"},{translate:"0 0"}],{duration:500,delay:n*55,easing:"ease-in-out"}))}
+let t,iv;const mulai=()=>{clearTimeout(t);clearInterval(iv);t=setTimeout(ombak,250);iv=setInterval(()=>{if(!document.hidden)ombak()},3000)};
+if("IntersectionObserver" in window)new IntersectionObserver(([e])=>{if(e.isIntersecting)mulai();else{clearTimeout(t);clearInterval(iv)}}).observe(h);else mulai();
+h.addEventListener("click",ombak);
+})();
+</script>
+<style>
+.mascot{animation:melayang 4s ease-in-out infinite,nyala 2.4s ease-in-out infinite}
+@keyframes nyala{0%,100%{filter:drop-shadow(0 6px 10px rgba(31,111,209,.18))}50%{filter:drop-shadow(0 0 18px rgba(56,160,255,.85))}}
+@media(prefers-reduced-motion:reduce){.mascot{animation:none}}
+</style>
 </body>
 </html>

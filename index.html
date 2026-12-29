@@ -82,12 +82,12 @@ figure:hover img{filter:brightness(1.08) saturate(1.15)}
 <section id="tur" aria-label="Tur lab robotika 3D">
 <div class="tur-view"><canvas id="tur-c"></canvas>
 <div class="tur-cards">
-<div class="tur-card on"><small data-en="STEP 1 · CODING">LANGKAH 1 · CODING</small><h2 data-en="It starts with code.">Mulai dari <em>ngoding.</em></h2><p data-en="Learning to program Arduino, ESP32, and Raspberry Pi.">Belajar program Arduino, ESP32, dan Raspberry Pi.</p></div>
-<div class="tur-card"><small data-en="STEP 2 · BUILDING">LANGKAH 2 · MERAKIT</small><h2 data-en="Then we build.">Lanjut <em>merakit.</em></h2><p data-en="Assembling components, soldering, and designing PCBs.">Pasang komponen, nyolder, sampai desain PCB.</p></div>
-<div class="tur-card"><small data-en="STEP 3 · PROJECT">LANGKAH 3 · PROYEK</small><h2>Jadilah <em>EcoSyn.</em></h2><p data-en="A smart bin prototype that sorts organic and inorganic waste.">Prototipe tempat sampah pintar pemilah organik dan anorganik.</p></div>
-<div class="tur-card"><small data-en="STEP 4 · COMPETITION">LANGKAH 4 · LOMBA</small><h2 data-en="Then we compete.">Waktunya <em>lomba.</em></h2><p data-en="Testing our work in competitions and exhibitions.">Karya kami diuji di lomba dan pameran.</p></div>
+<div class="tur-card on"><small data-en="STEP 1 · CODING">LANGKAH 1 · CODING</small><h2 data-en="It starts with coding.">Awalnya dari <em>coding.</em></h2><p data-en="We learn to program Arduino, ESP32, and Raspberry Pi.">Belajar bikin program buat Arduino, ESP32, sama Raspberry Pi.</p></div>
+<div class="tur-card"><small data-en="STEP 2 · BUILDING">LANGKAH 2 · MERAKIT</small><h2 data-en="Then we build it.">Terus <em>dirakit.</em></h2><p data-en="From fitting components and soldering to designing PCBs.">Mulai dari pasang komponen, nyolder, sampai desain PCB.</p></div>
+<div class="tur-card"><small data-en="STEP 3 · TESTING">LANGKAH 3 · UJI COBA</small><h2 data-en="We test the robot arm.">Robot arm-nya <em>dicoba.</em></h2><p data-en="Its six servos are controlled from a web page through an ESP32.">Enam servonya digerakkan lewat web, pakai ESP32.</p></div>
+<div class="tur-card"><small data-en="STEP 4 · COMPETITION">LANGKAH 4 · LOMBA</small><h2 data-en="Then we compete with it.">Lalu dibawa <em>lomba.</em></h2><p data-en="This robot arm won third place at a competition at UIN Banten in 2026.">Robot arm ini dapat Juara 3 di lomba di UIN Banten, 2026.</p></div>
 </div>
-<div class="tur-nav"><span><i></i>Coding</span><span><i></i>Merakit</span><span><i></i>EcoSyn</span><span><i></i>Lomba</span></div>
+<div class="tur-nav"><span><i></i>Coding</span><span><i></i>Merakit</span><span><i></i>Uji coba</span><span><i></i>Lomba</span></div>
 <a class="tur-skip" href="#tentang" data-en="Skip ↓">Lewati ↓</a>
 </div></section>
 <style>
@@ -149,7 +149,7 @@ function sign(p,txt,w,x,y,z,bg,fg){const c=document.createElement("canvas");c.wi
 g.fillStyle=bg;g.fillRect(0,0,512,c.height);g.fillStyle=fg;g.font="800 "+Math.min(c.height*.55,600/txt.length*1.3)+"px Manrope,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(txt,256,c.height/2);
 add(p,new V.PlaneGeometry(w,.6),new V.MeshBasicMaterial({map:new V.CanvasTexture(c)}),x,y,z)}
 function plant(p,x,z){cyl(p,.24,.18,.4,"#f4f7fc",x,.2,z);for(const[a,b,c]of[[0,.75,0],[.18,.6,.08],[-.17,.62,-.05]])ball(p,.23,"#4cae78",x+a,b,z+c)}
-const rooms=["CODING","MERAKIT","ECOSYN","LOMBA"].map((name,i)=>{const g=group(S,i*GAP,0,0);
+const rooms=["CODING","MERAKIT","UJI COBA","LOMBA"].map((name,i)=>{const g=group(S,i*GAP,0,0);
 box(g,10,.5,9,"#f6f9ff",0,-.25,0,.2);box(g,10.3,.25,9.3,"#6f9bd3",0,-.6,0,.1);
 box(g,10,1.9,.2,"#e8f0fc",0,.95,-4.4);box(g,10,.14,.26,"#1f6fd1",0,1.95,-4.4);
 box(g,.2,.8,9,"#e8f0fc",-4.9,.4,0);box(g,.26,.12,9,"#1f6fd1",-4.9,.84,0);
@@ -159,29 +159,37 @@ desk(r,-2,-1.8,"#2f7dd6",true);desk(r,1.8,-1.8,"#4f86c6",false);desk(r,-2,1.2,"#
 r=rooms[1];sign(r,"ARDUINO  ESP32",3.6,1,1.3,-4.27,"#17233a","#fff");
 box(r,4.6,.16,1.8,"#efd2a6",0,.9,-.6);for(const a of[-2,2])box(r,.18,.85,1.5,"#8d9cb5",a,.42,-.6);
 box(r,1.1,.08,.8,"#15803d",-1,1.02,-.6);for(let n=0;n<4;n++)box(r,.16,.14,.16,"#1e293b",-1.35+n*.24,1.12,-.55,.02);
-const base=group(r,1,1,-.6);cyl(base,.3,.36,.2,"#334155",0,.08,0);const a1=group(base,0,.2,0);cyl(a1,.09,.09,.8,"#f59e0b",0,.4,0);ball(a1,.14,"#334155",0,.8,0);
+function arm(p,x,y,z){const base=group(p,x,y,z);cyl(base,.3,.36,.2,"#334155",0,.08,0);const a1=group(base,0,.2,0);cyl(a1,.09,.09,.8,"#f59e0b",0,.4,0);ball(a1,.14,"#334155",0,.8,0);
 const a2=group(a1,0,.8,0);cyl(a2,.07,.07,.7,"#f59e0b",0,.35,0);for(const s of[-.09,.09])box(a2,.05,.22,.08,"#334155",s,.8,0,.02);
-anim.push(t=>{base.rotation.y=Math.sin(t*.7)*1.2;a1.rotation.z=.4+Math.sin(t)*.25;a2.rotation.z=.9+Math.sin(t*1.4)*.35});
+anim.push(t=>{base.rotation.y=Math.sin(t*.8)*1.3;a1.rotation.z=.5+Math.sin(t*1.6)*.25;a2.rotation.z=1+Math.sin(t*1.6+1)*.4})}
+arm(r,1,1,-.6);
 person(r,-1.2,.8,Math.PI,"#1f4f8f",false);person(r,1.6,.8,Math.PI,"#4f86c6",true);person(r,-3.2,-.6,Math.PI/2,"#2f7dd6",true);
-r=rooms[2];sign(r,"SMART WASTE",3.6,1,1.3,-4.27,"#dcfce7","#15803d");
-for(const[x,c]of[[-.75,"#22a35a"],[.75,"#eab308"]]){box(r,1.3,1.2,1.3,c,x,.6,-.6,.18);box(r,.7,.05,.5,"#17233a",x,1.22,-.6,.02)}
-for(const x of[-1.5,1.5])cyl(r,.07,.07,2.1,"#94a3b8",x,1.05,-1.3);const pv=box(r,3.4,.08,1.3,"#1e3a8a",0,2.2,-1);pv.rotation.x=.35;
-const trash=ball(r,.18,"#f97316",-.75,2,-.6);anim.push(t=>{const k=(t*.5)%1;trash.position.set(k<.0?0:((t*.5|0)%2?.75:-.75),2.1-k*k*1.2,-.6)});
-person(r,-2.5,.3,.9,"#0f766e",true);person(r,2.6,.6,-.8,"#0f766e",false);
+r=rooms[2];sign(r,"ESP32 + 6 SERVO",3.6,1,1.3,-4.27,"#17233a","#7bd8ff");
+box(r,4.4,.16,2,"#efd2a6",0,.9,-.4);for(const a of[-1.9,1.9])box(r,.18,.85,1.7,"#8d9cb5",a,.42,-.4);
+arm(r,0,1,-.4);for(const[x,c]of[[-1.5,"#2f7dd6"],[1.5,"#ef4444"]]){box(r,.8,.12,.8,c,x,1.04,-.4);ball(r,.14,"#f97316",x,1.24,-.4)}
+desk(r,-2.6,1.4,"#0f766e",false);person(r,2.7,.4,-1.2,"#0f766e",true);person(r,-.2,-1.9,0,"#2f7dd6",false);
 r=rooms[3];sign(r,"ROBOTIC COMPETITION",3.8,1,1.3,-4.27,"#17233a","#7dd3fc");
-const ring=add(r,new V.TorusGeometry(2.1,.08,10,80),"#17233a",0,.05,.3);ring.rotation.x=Math.PI/2;
-[["#2f7dd6",0],["#ef4444",Math.PI]].forEach(([c,o])=>{const b=group(r,0,0,0);box(b,.55,.25,.75,c,0,.28,0,.1);ball(b,.18,"#eef3fc",0,.46,0);for(const x of[-.33,.33])for(const z of[-.25,.25])cyl(b,.14,.14,.1,"#111827",x,.14,z).rotation.z=Math.PI/2;
-anim.push(t=>{const a=t*.9+o;b.position.set(Math.cos(a)*2.1,0,.3+Math.sin(a)*2.1);b.rotation.y=-a})});
+box(r,3,.16,1.8,"#2f7dd6",0,.9,.4);for(const a of[-1.25,1.25])box(r,.18,.85,1.5,"#8d9cb5",a,.42,.4);
+arm(r,0,1,.4);ball(r,.14,"#f97316",1,1.12,.4);
 for(const[x,h,c]of[[-.8,.5,"#cbd5e1"],[0,.8,"#e2e8f0"],[.8,.35,"#cbd5e1"]])box(r,.8,h,.8,c,x,h/2,-3);
 cyl(r,.2,.08,.35,"#fbbf24",0,1.15,-3);cyl(r,.06,.14,.15,"#f59e0b",0,.9,-3);
-person(r,-3,.5,1.2,"#0f766e",true);person(r,3.1,-.4,-1.2,"#1f4f8f",false);
+person(r,-2.3,.4,1.5,"#0f766e",true);person(r,2.3,.6,-1.5,"#1f4f8f",false);person(r,.9,1.9,Math.PI,"#0f766e",false);
 // jalur biru dan robot pemandu
 const path=new V.CatmullRomCurve3([...Array(13)].map((_,n)=>new V.Vector3(n*GAP/4-2,.03,3+(n%2?-.5:.3))));
 add(S,new V.TubeGeometry(path,300,.06,8),new V.MeshBasicMaterial({color:"#3b93f7"}),0,0,0);
 const bot=group(S,0,0,3);box(bot,.62,.6,.5,"#2f7dd6",0,.55,0,.2);ball(bot,.38,"#8cc4f7",0,1.15,0);box(bot,.46,.22,.1,"#13294a",0,1.17,.33,.05);
 for(const s of[-.11,.11])ball(bot,.045,"#6fe7ff",s,1.18,.39);cyl(bot,.025,.025,.25,"#1b3a66",0,1.6,0);ball(bot,.08,"#f97316",0,1.75,0);
 for(const s of[-.18,.18])ball(bot,.13,"#1b3a66",s,.16,0);
-let W,H,pos=prog()*3,mx=0,seen=true;
+// benda muncul memantul saat ruangan didatangi
+const pops=rooms.map(g=>({t:calm?9:0,list:g.children.slice(2)}));
+const back=k=>{const x=k-1;return 1+2.4*x*x*x+1.4*x*x};
+// cahaya berjalan di jalur, gelombang di bawah robot, partikel melayang
+const glow=(c,o)=>new V.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false});
+const pulses=[...Array(9)].map(()=>{const m=new V.Mesh(new V.SphereGeometry(.13,12,10),glow("#aee6ff",.95));S.add(m);return m});
+const wave=new V.Mesh(new V.RingGeometry(.45,.55,40),glow("#3b93f7",.6));wave.rotation.x=-Math.PI/2;S.add(wave);
+const dg=new V.BufferGeometry();dg.setAttribute("position",new V.Float32BufferAttribute([...Array(180)].flatMap((_,n)=>[(n*7.31)%48-4,.5+(n*1.73)%6,(n*3.17)%14-7]),3));
+const dust=new V.Points(dg,new V.PointsMaterial({color:"#5aa2f5",size:.09,transparent:true,opacity:.55,depthWrite:false}));S.add(dust);
+let last=0,W,H,pos=prog()*3,mx=0,seen=true;
 function size(){W=cv.clientWidth;H=cv.clientHeight;R.setSize(W,H,false);cam.aspect=W/H;
 if(W<700)cam.setViewOffset(W,H,0,-H*.14,W,H);else cam.setViewOffset(W,H,-W*.16,0,W,H);cam.updateProjectionMatrix()}
 size();addEventListener("resize",size);
@@ -194,7 +202,13 @@ cam.position.set(x+Math.sin(az)*Math.cos(el)*d,Math.sin(el)*d,Math.cos(az)*Math.
 S.fog.near=d+5;S.fog.far=d+28;
 sun.position.set(x+6,14,9);sun.target.position.set(x,0,0);
 const q=Math.min(1,(pos*GAP+2.5)/(3*GAP));bot.position.copy(path.getPoint(q));bot.position.y=Math.abs(Math.sin(t*5))*.08;bot.rotation.y=fly>.05?Math.PI/2*Math.sign(goal-pos||1):.4;
-anim.forEach(a=>a(t));ui(p,Math.round(pos));R.render(S,cam)})();
+anim.forEach(a=>a(t));
+const dt=Math.min(.05,((ms||0)-last)/1000);last=ms||0;
+pops.forEach((o,n)=>{const jarak=Math.abs(n-pos);if(jarak<.65)o.t+=dt;else if(jarak>1.2&&!calm)o.t=0;
+o.list.forEach((m,k)=>m.scale.setScalar(Math.max(.001,back(Math.max(0,Math.min(1,(o.t-k*.018)/.5))))))});
+pulses.forEach((m,n)=>{m.visible=!calm;m.position.copy(path.getPoint((t*.035+n/9)%1));m.position.y=.1});
+const w=(t*.9)%1;wave.visible=!calm;wave.position.set(bot.position.x,.05,bot.position.z);wave.scale.setScalar(1+w*1.4);wave.material.opacity=.6*(1-w);
+dust.position.y=Math.sin(t*.4)*.3;ui(p,Math.round(pos));R.render(S,cam)})();
 })();
 </script>
 <main class="wrap">
